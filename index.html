@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auditor de Gastos</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #13192b;
+      --surface-light: #1c253d;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --purple: #8b5cf6;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #26314d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+
+    .app {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      padding: 16px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      font-size: 1.3rem;
+      color: #34d399;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rate-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #090d16;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .rate-box input {
+      width: 72px;
+      padding: 4px 6px;
+      text-align: right;
+      font-size: 0.85rem;
+    }
+
+    /* Totales */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .stat-card small {
+      color: var(--muted);
+      font-size: 0.8rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .stat-card .amount {
+      font-size: 1.75rem;
+      font-weight: 800;
+    }
+
+    .stat-card .sub-bs {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .stat-card.green .amount { color: #34d399; }
+    .stat-card.yellow .amount { color: #fbbf24; }
+    .stat-card.purple .amount { color: #c4b5fd; }
+
+    /* Barra comparativa */
+    .bar-card {
+      background: var(--surface);
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+
+    .bar-track {
+      height: 10px;
+      background: #090d16;
+      border-radius: 99px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    /* Grid Principal */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      color: #e2e8f0;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      background: #090d16;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      background: var(--accent);
+      color: #042f2e;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: var(--accent-hover);
+      color: white;
+    }
+
+    button.secondary {
+      background: var(--surface-light);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .full-btn {
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .status-msg {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      min-height: 18px;
+      font-weight: 600;
+    }
+
+    /* Lista */
+    .expense-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .expense-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-light);
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .expense-item.paused {
+      opacity: 0.45;
+    }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 12px;
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .tag.sub { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
+    .tag.hormiga { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+
+    .item-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: right;
+    }
+
+    .item-price small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .del-btn {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      padding: 6px 9px;
+      font-size: 0.8rem;
+    }
+
+    .del-btn:hover {
+      background: var(--danger);
+      color: white;
+    }
+
+    .audit-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #090d16;
+      border-left: 4px solid var(--warning);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+
+    @media (max-width: 720px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>💸 Auditor de Gastos</h1>
+      <div class="header-actions">
+        <div class="rate-box">
+          <span>💱 Tasa Bs:</span>
+          <input type="text" id="tasaInput" value="947.40" oninput="actualizarTasa()">
+        </div>
+        <button class="secondary" onclick="cargarDemo()">📊 Ejemplo</button>
+        <button class="secondary" onclick="borrarTodo()">🗑️</button>
+      </div>
+    </header>
+
+    <!-- 3 Totales claros -->
+    <section class="summary-grid">
+      <div class="stat-card green">
+        <small>Gasto Mensual Activo</small>
+        <div class="amount" id="totalMes">$0.00</div>
+        <div class="sub-bs" id="totalMesBs">Bs. 0.00</div>
+      </div>
+      <div class="stat-card yellow">
+        <small>Gastos Hormiga (Mes)</small>
+        <div class="amount" id="totalHormiga">$0.00</div>
+        <div class="sub-bs" id="totalHormigaBs">Bs. 0.00</div>
+      </div>
+      <div class="stat-card purple">
+        <small>Proyección Anual (12m)</small>
+        <div class="amount" id="totalAnual">$0.00</div>
+        <div class="sub-bs" id="totalAnualBs">Bs. 0.00</div>
+      </div>
+    </section>
+
+    <!-- Barra comparativa simple -->
+    <section class="bar-card">
+      <div class="bar-labels">
+        <span>📺 Suscripciones: <strong id="pctSubTexto" style="color:#c4b5fd;">0%</strong></span>
+        <span>🐜 Gastos Hormiga: <strong id="pctHorTexto" style="color:#fbbf24;">0%</strong></span>
+      </div>
+      <div class="bar-track">
+        <div id="barraSub" style="width:0%; background:#8b5cf6; transition:0.3s;"></div>
+        <div id="barraHor" style="width:0%; background:#f59e0b; transition:0.3s;"></div>
+      </div>
+    </section>
+
+    <main class="main-grid">
+      <!-- Formulario -->
+      <section class="card">
+        <h2>➕ Registrar Gasto</h2>
+        <div class="form-group">
+          <label>Nombre (ej. Netflix, Café, Delivery)</label>
+          <input type="text" id="nombreInput" placeholder="Escribe el nombre...">
+        </div>
+        <div class="form-group">
+          <label>Monto ($)</label>
+          <input type="text" id="montoInput" inputmode="decimal" placeholder="Ej: 3.50">
+        </div>
+        <div class="form-group">
+          <label>Tipo</label>
+          <select id="tipoInput">
+            <option value="sub">📺 Suscripción Fija</option>
+            <option value="hormiga">🐜 Gasto Hormiga</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Frecuencia</label>
+          <select id="frecuenciaInput">
+            <option value="1">1 vez al mes</option>
+            <option value="4.33">Semanal (4x mes)</option>
+            <option value="22">Lunes a Viernes (22x mes)</option>
+            <option value="30">Todos los días (30x mes)</option>
+          </select>
+        </div>
+        <button class="full-btn" onclick="agregarGasto()">Agregar</button>
+        <div class="status-msg" id="statusMsg"></div>
+
+        <div class="audit-box" id="diagnosticoBox">
+          💡 <strong>Tip:</strong> Usa el cuadrito al lado de cada gasto para apagarlo y simular cuánto ahorrarías.
+        </div>
+      </section>
+
+      <!-- Lista -->
+      <section class="card">
+        <h2>📋 Tus Gastos</h2>
+        <div id="listaGastos" class="expense-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let gastos = [];
+    let tasaBs = 947.40;
+
+    try {
+      const guardado = localStorage.getItem('auditor_simple');
+      if (guardado) gastos = JSON.parse(guardado);
+      const t = localStorage.getItem('auditor_tasa_simple');
+      if (t) { tasaBs = parseFloat(t); document.getElementById('tasaInput').value = tasaBs; }
+    } catch (e) {}
+
+    function avisar(texto, esError) {
+      const msg = document.getElementById('statusMsg');
+      msg.style.color = esError ? '#f87171' : '#34d399';
+      msg.textContent = texto;
+      setTimeout(() => { msg.textContent = ''; }, 2500);
+    }
+
+    function escaparHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function actualizarTasa() {
+      const val = parseFloat(document.getElementById('tasaInput').value.replace(',', '.'));
+      tasaBs = (!isNaN(val) && val > 0) ? val : 1;
+      try { localStorage.setItem('auditor_tasa_simple', tasaBs); } catch (e) {}
+      renderizar();
+    }
+
+    function guardarYRenderizar() {
+      try { localStorage.setItem('auditor_simple', JSON.stringify(gastos)); } catch (e) {}
+      renderizar();
+    }
+
+    function agregarGasto() {
+      const nombre = document.getElementById('nombreInput').value.trim();
+      const monto = parseFloat(document.getElementById('montoInput').value.trim().replace(',', '.'));
+      const tipo = document.getElementById('tipoInput').value;
+      const frecuencia = parseFloat(document.getElementById('frecuenciaInput').value);
+
+      if (!nombre) return avisar('⚠️ Escribe un nombre.', true);
+      if (isNaN(monto) || monto <= 0) return avisar('⚠️ Pon un monto mayor a 0.', true);
+
+      gastos.push({
+        id: Date.now() + Math.random(),
+        nombre,
+        monto,
+        tipo,
+        frecuencia,
+        mensual: monto * frecuencia,
+        activo: true
+      });
+
+      document.getElementById('nombreInput').value = '';
+      document.getElementById('montoInput').value = '';
+      avisar('✅ Agregado.', false);
+      guardarYRenderizar();
+    }
+
+    document.getElementById('montoInput').addEventListener('keydown', e => { if (e.key === 'Enter') agregarGasto(); });
+    document.getElementById('nombreInput').addEventListener('keydown', e => { if (e.key === 'Enter') agregarGasto(); });
+
+    function toggleActivo(id) {
+      gastos = gastos.map(g => g.id === id ? { ...g, activo: !g.activo } : g);
+      guardarYRenderizar();
+    }
+
+    function eliminarGasto(id) {
+      gastos = gastos.filter(g => g.id !== id);
+      guardarYRenderizar();
+    }
+
+    function borrarTodo() {
+      gastos = [];
+      guardarYRenderizar();
+    }
+
+    function cargarDemo() {
+      gastos = [
+        { id: 1, nombre: 'Streaming / Películas', monto: 10.99, tipo: 'sub', frecuencia: 1, mensual: 10.99, activo: true },
+        { id: 2, nombre: 'Café o empanada', monto: 2.00, tipo: 'hormiga', frecuencia: 22, mensual: 44.00, activo: true },
+        { id: 3, nombre: 'Delivery fin de semana', monto: 9.00, tipo: 'hormiga', frecuencia: 4.33, mensual: 38.97, activo: true },
+        { id: 4, nombre: 'Plan de música', monto: 5.99, tipo: 'sub', frecuencia: 1, mensual: 5.99, activo: true }
+      ];
+      guardarYRenderizar();
+    }
+
+    function textoFrecuencia(freq) {
+      if (freq === 1) return '1x/mes';
+      if (freq === 4.33) return 'Semanal';
+      if (freq === 22) return 'Lun-Vie';
+      return 'Diario';
+    }
+
+    function renderizar() {
+      const lista = document.getElementById('listaGastos');
+      let sumaMes = 0;
+      let sumaHormiga = 0;
+      let sumaSub = 0;
+      let ahorradoMes = 0;
+      let mayor = null;
+
+      gastos.forEach(g => {
+        if (g.activo) {
+          sumaMes += g.mensual;
+          if (g.tipo === 'hormiga') sumaHormiga += g.mensual;
+          if (g.tipo === 'sub') sumaSub += g.mensual;
+          if (!mayor || g.mensual > mayor.mensual) mayor = g;
+        } else {
+          ahorradoMes += g.mensual;
+        }
+      });
+
+      document.getElementById('totalMes').textContent = '$' + sumaMes.toFixed(2);
+      document.getElementById('totalMesBs').textContent = 'Bs. ' + (sumaMes * tasaBs).toFixed(2);
+
+      document.getElementById('totalHormiga').textContent = '$' + sumaHormiga.toFixed(2);
+      document.getElementById('totalHormigaBs').textContent = 'Bs. ' + (sumaHormiga * tasaBs).toFixed(2);
+
+      const anual = sumaMes * 12;
+      document.getElementById('totalAnual').textContent = '$' + anual.toFixed(2);
+      document.getElementById('totalAnualBs').textContent = 'Bs. ' + (anual * tasaBs).toFixed(2);
+
+      const pctSub = sumaMes > 0 ? Math.round((sumaSub / sumaMes) * 100) : 0;
+      const pctHor = sumaMes > 0 ? (100 - pctSub) : 0;
+      document.getElementById('pctSubTexto').textContent = pctSub + '%';
+      document.getElementById('pctHorTexto').textContent = pctHor + '%';
+      document.getElementById('barraSub').style.width = pctSub + '%';
+      document.getElementById('barraHor').style.width = pctHor + '%';
+
+      if (gastos.length === 0) {
+        lista.innerHTML = '<p style="color:var(--muted); text-align:center; padding:30px 0;">Aún no hay gastos. Agrega uno o pulsa "📊 Ejemplo".</p>';
+      } else {
+        const ordenados = [...gastos].sort((a, b) => b.mensual - a.mensual);
+        lista.innerHTML = ordenados.map(g => {
+          const etiqueta = g.tipo === 'sub'
+            ? '<span class="tag sub">📺 Suscripción</span>'
+            : '<span class="tag hormiga">🐜 Hormiga</span>';
+
+          return `
+            <div class="expense-item ${g.activo ? '' : 'paused'}">
+              <div class="item-left">
+                <input type="checkbox" ${g.activo ? 'checked' : ''} onchange="toggleActivo(${g.id})" style="width:18px; height:18px; cursor:pointer;" title="Activar/Desactivar">
+                <div>
+                  <strong>${escaparHTML(g.nombre)}</strong>
+                  ${etiqueta} <small style="color:var(--muted); margin-left:4px;">($${g.monto.toFixed(2)} • ${textoFrecuencia(g.frecuencia)})</small>
+                </div>
+              </div>
+              <div class="item-right">
+                <div class="item-price">
+                  <strong>$${g.mensual.toFixed(2)}/mes</strong>
+                  <small>Bs. ${(g.mensual * tasaBs).toFixed(0)} • $${(g.mensual * 12).toFixed(0)}/año</small>
+                </div>
+                <button class="del-btn" onclick="eliminarGasto(${g.id})">✕</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const diagBox = document.getElementById('diagnosticoBox');
+      if (!mayor && ahorradoMes === 0) {
+        diagBox.innerHTML = '💡 <strong>Tip:</strong> Desmarca la casilla de un gasto para ver cuánto ahorras al apagarlo.';
+      } else {
+        let texto = '🔍 <strong>Resumen:</strong><br>';
+        if (mayor) texto += `• Mayor gasto: <strong>${escaparHTML(mayor.nombre)}</strong> ($${(mayor.mensual * 12).toFixed(2)}/año).<br>`;
+        if (ahorradoMes > 0) texto += `• ✨ Apagaste gastos y estás ahorrando <strong>$${(ahorradoMes * 12).toFixed(2)}/año</strong>.`;
+        diagBox.innerHTML = texto;
+      }
+    }
+
+    renderizar();
+  </script>
+</body>
+</html>
