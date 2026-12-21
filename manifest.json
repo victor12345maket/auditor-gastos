@@ -1,0 +1,16 @@
+{
+  "name": "Auditor de Gastos",
+  "short_name": "Auditor",
+  "start_url": "/auditor-gastos/",
+  "display": "standalone",
+  "background_color": "#0b0f19",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
+Usa el código con pr
