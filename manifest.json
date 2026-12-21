@@ -2,15 +2,16 @@
   "name": "Auditor de Gastos",
   "short_name": "Auditor",
   "start_url": "/auditor-gastos/",
+  "scope": "/auditor-gastos/",
   "display": "standalone",
   "background_color": "#0b0f19",
   "theme_color": "#10b981",
   "icons": [
     {
-      "src": "https://flaticon.com",
+      "src": "data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2310b981'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>$</text></svg>",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }
-Usa el código con pr
