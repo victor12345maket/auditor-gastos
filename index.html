@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Auditor de Gastos</title>
-  <link rel="manifest" href="manifest.json">
+  <title>CeroFugas — Control de Gastos</title>
   <style>
     :root {
       --bg: #0b0f19;
@@ -52,8 +51,9 @@
     }
 
     header h1 {
-      font-size: 1.3rem;
+      font-size: 1.4rem;
       color: #34d399;
+      letter-spacing: -0.5px;
     }
 
     .header-actions {
@@ -306,7 +306,7 @@
 <body>
   <div class="app">
     <header>
-      <h1>💸 Auditor de Gastos</h1>
+      <h1>🛡️ CeroFugas</h1>
       <div class="header-actions">
         <div class="rate-box">
           <span>💱 Tasa Bs:</span>
@@ -397,9 +397,9 @@
     let tasaBs = 947.40;
 
     try {
-      const guardado = localStorage.getItem('auditor_simple');
+      const guardado = localStorage.getItem('cerofugas_gastos');
       if (guardado) gastos = JSON.parse(guardado);
-      const t = localStorage.getItem('auditor_tasa_simple');
+      const t = localStorage.getItem('cerofugas_tasa');
       if (t) { tasaBs = parseFloat(t); document.getElementById('tasaInput').value = tasaBs; }
     } catch (e) {}
 
@@ -419,12 +419,12 @@
     function actualizarTasa() {
       const val = parseFloat(document.getElementById('tasaInput').value.replace(',', '.'));
       tasaBs = (!isNaN(val) && val > 0) ? val : 1;
-      try { localStorage.setItem('auditor_tasa_simple', tasaBs); } catch (e) {}
+      try { localStorage.setItem('cerofugas_tasa', tasaBs); } catch (e) {}
       renderizar();
     }
 
     function guardarYRenderizar() {
-      try { localStorage.setItem('auditor_simple', JSON.stringify(gastos)); } catch (e) {}
+      try { localStorage.setItem('cerofugas_gastos', JSON.stringify(gastos)); } catch (e) {}
       renderizar();
     }
 
@@ -566,9 +566,7 @@
     }
 
     renderizar();
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js');
-    }
   </script>
 </body>
 </html>
+
