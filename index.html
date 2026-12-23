@@ -33,7 +33,7 @@
     }
 
     .app {
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
@@ -58,8 +58,9 @@
 
     .header-actions {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .rate-box {
@@ -70,11 +71,11 @@
       padding: 6px 10px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     .rate-box input {
-      width: 72px;
+      width: 74px;
       padding: 4px 6px;
       text-align: right;
       font-size: 0.85rem;
@@ -83,7 +84,7 @@
     /* Totales */
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 14px;
       margin-bottom: 18px;
     }
@@ -117,21 +118,29 @@
     .stat-card.yellow .amount { color: #fbbf24; }
     .stat-card.purple .amount { color: #c4b5fd; }
 
-    /* Barra comparativa */
+    /* Barras comparativas y meta */
+    .bars-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
     .bar-card {
       background: var(--surface);
       padding: 14px 18px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      margin-bottom: 18px;
     }
 
     .bar-labels {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       font-size: 0.82rem;
       margin-bottom: 8px;
       color: var(--muted);
+      gap: 8px;
     }
 
     .bar-track {
@@ -142,10 +151,24 @@
       display: flex;
     }
 
+    .budget-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+    }
+
+    .budget-input-wrap input {
+      width: 68px;
+      padding: 3px 6px;
+      font-size: 0.8rem;
+      text-align: right;
+    }
+
     /* Grid Principal */
     .main-grid {
       display: grid;
-      grid-template-columns: 310px 1fr;
+      grid-template-columns: 320px 1fr;
       gap: 18px;
     }
 
@@ -188,6 +211,32 @@
       border-color: var(--accent);
     }
 
+    .amount-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .currency-toggle {
+      background: var(--surface-light);
+      color: #34d399;
+      border: 1px solid var(--border);
+      padding: 0 12px;
+      font-weight: 800;
+      min-width: 58px;
+    }
+
+    .currency-toggle.bs-mode {
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .conversion-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 4px;
+      min-height: 16px;
+    }
+
     button {
       background: var(--accent);
       color: #042f2e;
@@ -196,7 +245,7 @@
       border-radius: 8px;
       cursor: pointer;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       transition: 0.2s;
     }
 
@@ -211,6 +260,11 @@
       border: 1px solid var(--border);
     }
 
+    button.secondary:hover {
+      border-color: var(--accent);
+      background: #24304d;
+    }
+
     .full-btn {
       width: 100%;
       margin-top: 4px;
@@ -221,6 +275,49 @@
       font-size: 0.82rem;
       min-height: 18px;
       font-weight: 600;
+    }
+
+    /* Filtros de lista */
+    .list-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .list-header h2 {
+      margin-bottom: 0;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .pill-btn {
+      background: #090d16;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .pill-btn.active {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border-color: var(--accent);
+    }
+
+    .search-input {
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
     }
 
     /* Lista */
@@ -238,6 +335,7 @@
       padding: 12px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
+      gap: 10px;
     }
 
     .expense-item.paused {
@@ -248,6 +346,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .tag {
@@ -267,6 +366,7 @@
       align-items: center;
       gap: 12px;
       text-align: right;
+      flex-shrink: 0;
     }
 
     .item-price small {
@@ -298,8 +398,8 @@
       color: #cbd5e1;
     }
 
-    @media (max-width: 720px) {
-      .main-grid { grid-template-columns: 1fr; }
+    @media (max-width: 760px) {
+      .main-grid, .bars-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -312,8 +412,9 @@
           <span>💱 Tasa Bs:</span>
           <input type="text" id="tasaInput" value="947.40" oninput="actualizarTasa()">
         </div>
+        <button class="secondary" onclick="copiarReporte()">📋 Reporte</button>
         <button class="secondary" onclick="cargarDemo()">📊 Ejemplo</button>
-        <button class="secondary" onclick="borrarTodo()">🗑️</button>
+        <button class="secondary" onclick="borrarTodo()" title="Borrar todos los gastos">🗑️</button>
       </div>
     </header>
 
@@ -336,15 +437,30 @@
       </div>
     </section>
 
-    <!-- Barra comparativa simple -->
-    <section class="bar-card">
-      <div class="bar-labels">
-        <span>📺 Suscripciones: <strong id="pctSubTexto" style="color:#c4b5fd;">0%</strong></span>
-        <span>🐜 Gastos Hormiga: <strong id="pctHorTexto" style="color:#fbbf24;">0%</strong></span>
+    <!-- Barras comparativas y Meta Mensual -->
+    <section class="bars-grid">
+      <div class="bar-card">
+        <div class="bar-labels">
+          <span>📺 Suscripciones: <strong id="pctSubTexto" style="color:#c4b5fd;">0%</strong></span>
+          <span>🐜 Hormiga: <strong id="pctHorTexto" style="color:#fbbf24;">0%</strong></span>
+        </div>
+        <div class="bar-track">
+          <div id="barraSub" style="width:0%; background:#8b5cf6; transition:0.3s;"></div>
+          <div id="barraHor" style="width:0%; background:#f59e0b; transition:0.3s;"></div>
+        </div>
       </div>
-      <div class="bar-track">
-        <div id="barraSub" style="width:0%; background:#8b5cf6; transition:0.3s;"></div>
-        <div id="barraHor" style="width:0%; background:#f59e0b; transition:0.3s;"></div>
+
+      <div class="bar-card">
+        <div class="bar-labels">
+          <span>🎯 Meta mensual: <strong id="pctMetaTexto" style="color:#34d399;">0%</strong></span>
+          <div class="budget-input-wrap">
+            <span>Límite $:</span>
+            <input type="text" id="metaInput" value="150" oninput="actualizarMeta()">
+          </div>
+        </div>
+        <div class="bar-track">
+          <div id="barraMeta" style="width:0%; background:#10b981; transition:0.3s;"></div>
+        </div>
       </div>
     </section>
 
@@ -357,8 +473,12 @@
           <input type="text" id="nombreInput" placeholder="Escribe el nombre...">
         </div>
         <div class="form-group">
-          <label>Monto ($)</label>
-          <input type="text" id="montoInput" inputmode="decimal" placeholder="Ej: 3.50">
+          <label id="montoLabel">Monto en Dólares ($)</label>
+          <div class="amount-row">
+            <input type="text" id="montoInput" inputmode="decimal" placeholder="Ej: 3.50" oninput="actualizarVistaPreviaMonto()">
+            <button type="button" class="currency-toggle" id="btnMoneda" onclick="alternarMoneda()" title="Cambiar entre Dólares ($) y Bolívares (Bs.)">$</button>
+          </div>
+          <div class="conversion-hint" id="conversionHint"></div>
         </div>
         <div class="form-group">
           <label>Tipo</label>
@@ -386,7 +506,20 @@
 
       <!-- Lista -->
       <section class="card">
-        <h2>📋 Tus Gastos</h2>
+        <div class="list-header">
+          <h2>📋 Tus Gastos</h2>
+          <small id="contadorGastos" style="color:var(--muted); font-size:0.8rem;">0 registros</small>
+        </div>
+
+        <div class="filter-pills">
+          <button type="button" class="pill-btn active" id="filtro-todos" onclick="cambiarFiltro('todos')">Todos</button>
+          <button type="button" class="pill-btn" id="filtro-sub" onclick="cambiarFiltro('sub')">📺 Suscripciones</button>
+          <button type="button" class="pill-btn" id="filtro-hormiga" onclick="cambiarFiltro('hormiga')">🐜 Hormiga</button>
+          <button type="button" class="pill-btn" id="filtro-apagados" onclick="cambiarFiltro('apagados')">⏸️ Apagados</button>
+        </div>
+
+        <input type="text" id="buscarInput" class="search-input" placeholder="🔍 Buscar gasto por nombre..." oninput="renderizar()">
+
         <div id="listaGastos" class="expense-list"></div>
       </section>
     </main>
@@ -395,19 +528,24 @@
   <script>
     let gastos = [];
     let tasaBs = 947.40;
+    let metaMensual = 150;
+    let monedaEntrada = 'USD'; // 'USD' o 'BS'
+    let filtroActual = 'todos';
 
     try {
       const guardado = localStorage.getItem('cerofugas_gastos');
       if (guardado) gastos = JSON.parse(guardado);
       const t = localStorage.getItem('cerofugas_tasa');
       if (t) { tasaBs = parseFloat(t); document.getElementById('tasaInput').value = tasaBs; }
+      const m = localStorage.getItem('cerofugas_meta');
+      if (m) { metaMensual = parseFloat(m); document.getElementById('metaInput').value = metaMensual; }
     } catch (e) {}
 
     function avisar(texto, esError) {
       const msg = document.getElementById('statusMsg');
       msg.style.color = esError ? '#f87171' : '#34d399';
       msg.textContent = texto;
-      setTimeout(() => { msg.textContent = ''; }, 2500);
+      setTimeout(() => { msg.textContent = ''; }, 2800);
     }
 
     function escaparHTML(str) {
@@ -420,7 +558,51 @@
       const val = parseFloat(document.getElementById('tasaInput').value.replace(',', '.'));
       tasaBs = (!isNaN(val) && val > 0) ? val : 1;
       try { localStorage.setItem('cerofugas_tasa', tasaBs); } catch (e) {}
+      actualizarVistaPreviaMonto();
       renderizar();
+    }
+
+    function actualizarMeta() {
+      const val = parseFloat(document.getElementById('metaInput').value.replace(',', '.'));
+      metaMensual = (!isNaN(val) && val > 0) ? val : 0;
+      try { localStorage.setItem('cerofugas_meta', metaMensual); } catch (e) {}
+      renderizar();
+    }
+
+    function alternarMoneda() {
+      monedaEntrada = monedaEntrada === 'USD' ? 'BS' : 'USD';
+      const btn = document.getElementById('btnMoneda');
+      const label = document.getElementById('montoLabel');
+      const input = document.getElementById('montoInput');
+
+      if (monedaEntrada === 'BS') {
+        btn.textContent = 'Bs.';
+        btn.classList.add('bs-mode');
+        label.textContent = 'Monto en Bolívares (Bs.)';
+        input.placeholder = 'Ej: 2500';
+      } else {
+        btn.textContent = '$';
+        btn.classList.remove('bs-mode');
+        label.textContent = 'Monto en Dólares ($)';
+        input.placeholder = 'Ej: 3.50';
+      }
+      actualizarVistaPreviaMonto();
+    }
+
+    function actualizarVistaPreviaMonto() {
+      const raw = parseFloat(document.getElementById('montoInput').value.trim().replace(',', '.'));
+      const hint = document.getElementById('conversionHint');
+      if (isNaN(raw) || raw <= 0) {
+        hint.textContent = '';
+        return;
+      }
+      if (monedaEntrada === 'BS') {
+        const usd = raw / tasaBs;
+        hint.textContent = `≈ $${usd.toFixed(2)} USD a tasa Bs. ${tasaBs.toFixed(2)}`;
+      } else {
+        const bs = raw * tasaBs;
+        hint.textContent = `≈ Bs. ${bs.toFixed(2)} a tasa Bs. ${tasaBs.toFixed(2)}`;
+      }
     }
 
     function guardarYRenderizar() {
@@ -430,26 +612,29 @@
 
     function agregarGasto() {
       const nombre = document.getElementById('nombreInput').value.trim();
-      const monto = parseFloat(document.getElementById('montoInput').value.trim().replace(',', '.'));
+      const rawMonto = parseFloat(document.getElementById('montoInput').value.trim().replace(',', '.'));
       const tipo = document.getElementById('tipoInput').value;
       const frecuencia = parseFloat(document.getElementById('frecuenciaInput').value);
 
       if (!nombre) return avisar('⚠️ Escribe un nombre.', true);
-      if (isNaN(monto) || monto <= 0) return avisar('⚠️ Pon un monto mayor a 0.', true);
+      if (isNaN(rawMonto) || rawMonto <= 0) return avisar('⚠️ Pon un monto mayor a 0.', true);
+
+      const montoUsd = monedaEntrada === 'BS' ? (rawMonto / tasaBs) : rawMonto;
 
       gastos.push({
         id: Date.now() + Math.random(),
         nombre,
-        monto,
+        monto: montoUsd,
         tipo,
         frecuencia,
-        mensual: monto * frecuencia,
+        mensual: montoUsd * frecuencia,
         activo: true
       });
 
       document.getElementById('nombreInput').value = '';
       document.getElementById('montoInput').value = '';
-      avisar('✅ Agregado.', false);
+      document.getElementById('conversionHint').textContent = '';
+      avisar('✅ Gasto agregado.', false);
       guardarYRenderizar();
     }
 
@@ -467,8 +652,53 @@
     }
 
     function borrarTodo() {
+      if (gastos.length === 0) return;
+      if (!confirm('¿Seguro que quieres borrar todos los gastos registrados?')) return;
       gastos = [];
       guardarYRenderizar();
+    }
+
+    function cambiarFiltro(nuevo) {
+      filtroActual = nuevo;
+      ['todos', 'sub', 'hormiga', 'apagados'].forEach(f => {
+        const el = document.getElementById('filtro-' + f);
+        if (el) el.classList.toggle('active', f === nuevo);
+      });
+      renderizar();
+    }
+
+    function copiarReporte() {
+      if (gastos.length === 0) return avisar('⚠️ No hay gastos para reportar.', true);
+
+      let sumaMes = 0;
+      let sumaHormiga = 0;
+      let ahorradoMes = 0;
+      const lineas = ['🛡️ *Reporte CeroFugas* (Tasa: Bs. ' + tasaBs.toFixed(2) + ')', ''];
+
+      gastos.forEach(g => {
+        if (g.activo) {
+          sumaMes += g.mensual;
+          if (g.tipo === 'hormiga') sumaHormiga += g.mensual;
+          lineas.push(`• ${g.nombre}: $${g.mensual.toFixed(2)}/mes (Bs. ${(g.mensual * tasaBs).toFixed(0)})`);
+        } else {
+          ahorradoMes += g.mensual;
+        }
+      });
+
+      lineas.push('');
+      lineas.push(`💰 *Total mensual:* $${sumaMes.toFixed(2)} (Bs. ${(sumaMes * tasaBs).toFixed(2)})`);
+      lineas.push(`🐜 *Gastos hormiga:* $${sumaHormiga.toFixed(2)}/mes`);
+      lineas.push(`📅 *Proyección anual:* $${(sumaMes * 12).toFixed(2)}`);
+      if (ahorradoMes > 0) {
+        lineas.push(`✨ *Ahorro simulado:* $${(ahorradoMes * 12).toFixed(2)}/año`);
+      }
+
+      const textoFinal = lineas.join('\n');
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(textoFinal).then(() => {
+          avisar('📋 Reporte copiado al portapapeles.', false);
+        }).catch(() => avisar('⚠️ No se pudo copiar.', true));
+      }
     }
 
     function cargarDemo() {
@@ -490,6 +720,7 @@
 
     function renderizar() {
       const lista = document.getElementById('listaGastos');
+      const busqueda = (document.getElementById('buscarInput').value || '').toLowerCase().trim();
       let sumaMes = 0;
       let sumaHormiga = 0;
       let sumaSub = 0;
@@ -517,6 +748,7 @@
       document.getElementById('totalAnual').textContent = '$' + anual.toFixed(2);
       document.getElementById('totalAnualBs').textContent = 'Bs. ' + (anual * tasaBs).toFixed(2);
 
+      // Barra comparativa Suscripciones vs Hormiga
       const pctSub = sumaMes > 0 ? Math.round((sumaSub / sumaMes) * 100) : 0;
       const pctHor = sumaMes > 0 ? (100 - pctSub) : 0;
       document.getElementById('pctSubTexto').textContent = pctSub + '%';
@@ -524,11 +756,44 @@
       document.getElementById('barraSub').style.width = pctSub + '%';
       document.getElementById('barraHor').style.width = pctHor + '%';
 
-      if (gastos.length === 0) {
-        lista.innerHTML = '<p style="color:var(--muted); text-align:center; padding:30px 0;">Aún no hay gastos. Agrega uno o pulsa "📊 Ejemplo".</p>';
+      // Barra de Meta Mensual
+      const pctMeta = metaMensual > 0 ? Math.round((sumaMes / metaMensual) * 100) : 0;
+      const anchoMeta = Math.min(100, pctMeta);
+      const barraMeta = document.getElementById('barraMeta');
+      const pctMetaTexto = document.getElementById('pctMetaTexto');
+
+      pctMetaTexto.textContent = pctMeta + '%';
+      barraMeta.style.width = anchoMeta + '%';
+      if (pctMeta > 100) {
+        barraMeta.style.background = '#ef4444';
+        pctMetaTexto.style.color = '#f87171';
+      } else if (pctMeta >= 80) {
+        barraMeta.style.background = '#f59e0b';
+        pctMetaTexto.style.color = '#fbbf24';
       } else {
-        const ordenados = [...gastos].sort((a, b) => b.mensual - a.mensual);
-        lista.innerHTML = ordenados.map(g => {
+        barraMeta.style.background = '#10b981';
+        pctMetaTexto.style.color = '#34d399';
+      }
+
+      // Filtrado y búsqueda
+      const filtrados = gastos
+        .filter(g => {
+          if (filtroActual === 'sub') return g.tipo === 'sub';
+          if (filtroActual === 'hormiga') return g.tipo === 'hormiga';
+          if (filtroActual === 'apagados') return !g.activo;
+          return true;
+        })
+        .filter(g => g.nombre.toLowerCase().includes(busqueda))
+        .sort((a, b) => b.mensual - a.mensual);
+
+      document.getElementById('contadorGastos').textContent = `${filtrados.length} de ${gastos.length} registros`;
+
+      if (filtrados.length === 0) {
+        lista.innerHTML = gastos.length === 0
+          ? '<p style="color:var(--muted); text-align:center; padding:30px 0;">Aún no hay gastos. Agrega uno o pulsa "📊 Ejemplo".</p>'
+          : '<p style="color:var(--muted); text-align:center; padding:30px 0;">No hay gastos que coincidan con este filtro.</p>';
+      } else {
+        lista.innerHTML = filtrados.map(g => {
           const etiqueta = g.tipo === 'sub'
             ? '<span class="tag sub">📺 Suscripción</span>'
             : '<span class="tag hormiga">🐜 Hormiga</span>';
@@ -560,7 +825,10 @@
       } else {
         let texto = '🔍 <strong>Resumen:</strong><br>';
         if (mayor) texto += `• Mayor gasto: <strong>${escaparHTML(mayor.nombre)}</strong> ($${(mayor.mensual * 12).toFixed(2)}/año).<br>`;
-        if (ahorradoMes > 0) texto += `• ✨ Apagaste gastos y estás ahorrando <strong>$${(ahorradoMes * 12).toFixed(2)}/año</strong>.`;
+        if (ahorradoMes > 0) texto += `• ✨ Apagaste gastos y estás ahorrando <strong>$${(ahorradoMes * 12).toFixed(2)}/año</strong>.<br>`;
+        if (metaMensual > 0 && sumaMes > metaMensual) {
+          texto += `• ⚠️ Superaste tu meta mensual por <strong>$${(sumaMes - metaMensual).toFixed(2)}</strong>.`;
+        }
         diagBox.innerHTML = texto;
       }
     }
@@ -569,4 +837,3 @@
   </script>
 </body>
 </html>
-
